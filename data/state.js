@@ -88,22 +88,4 @@ function save() {
 // ── Seed data (first-time only) ──────────────────────────────────────────────
 function seed() {
   if (S.members.length) return;
-
-  ['Kestrel', 'Zanvex', 'Rylia', 'Tholos', 'Umbrix'].forEach(name => {
-    S.members.push({ id: S.nextMid++, name });
-  });
-
-  function addChip(name, qty, source, cost = 0) {
-    if (!S.chips[name]) S.chips[name] = { stock: 0, log: [], holders: {} };
-    S.chips[name].stock += qty;
-    S.chips[name].log.push({ date: '2026-05-28', qty, source, cost: source === 'bought' ? cost : 0 });
-  }
-
-  addChip('Magenta Chip',  2, 'won');
-  addChip('Charcoal Chip', 1, 'won');
-  addChip('Smoky Chip',    1, 'bought', 75000);
-  addChip('Smalt Chip',    1, 'won');
-  addChip('Orchid Chip',   1, 'won');
-  addChip('Cerulean Chip', 2, 'bought', 75000);
-  addChip('Silver Chip',   1, 'won');
 }
