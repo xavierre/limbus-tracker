@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limbus Tracker — HorizonXI</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230f1528'/><polygon points='16,4 20,13 30,13 22,19 25,28 16,22 7,28 10,19 2,13 12,13' fill='%23c8a84b'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="deco-bar"></div>
+
+  <header class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-gem"></div>
+      <div class="hdr-logo">
+        <h1><i class="ti ti-sword"></i> Limbus Tracker</h1>
+        <span>HorizonXI &middot; Al'Taieu</span>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="save-status">
+        <div class="save-dot" id="save-dot"></div>
+        <span id="save-label">Connecting&hellip;</span>
+      </div>
+      <div class="hdr-btns">
+        <button class="btn gold" onclick="openModal('event')"><i class="ti ti-plus"></i> New Event</button>
+        <button class="btn pri"  onclick="openModal('member')"><i class="ti ti-user-plus"></i> Member</button>
+        <button class="btn"      onclick="openModal('chipAdd')"><i class="ti ti-database"></i> Add Chips</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('chips', this)"><i class="ti ti-database"></i> Chip Status</button>
+    <button class="tab"        onclick="showTab('runs',  this)"><i class="ti ti-shield-bolt"></i> Runs &amp; Sales</button>
+    <button class="tab"        onclick="showTab('coins', this)"><i class="ti ti-coin"></i> Coin Distribution</button>
+  </nav>
+
+  <main>
+    <div id="sec-chips" class="section active"></div>
+    <div id="sec-runs"  class="section"></div>
+    <div id="sec-coins" class="section"></div>
+  </main>
+
+</div>
+
+<div id="modal-root"></div>
+
+<!-- Scripts: load order matters -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="data/constants.js"></script>
+<script src="data/state.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/render.js"></script>
+<script src="js/modals.js"></script>
+<script>
+  initDB();
+  loadFromDB();
+</script>
+
+</body>
+</html>
