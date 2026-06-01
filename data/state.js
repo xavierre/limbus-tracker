@@ -3,7 +3,7 @@
    Replace SUPABASE_URL and SUPABASE_ANON with your project values.
    ─────────────────────────────────────────────────────────────────────── */
 
-const SUPABASE_URL  = 'https://cssmanrftlbdnrnrklbz.supabase.com';
+const SUPABASE_URL  = 'https://cssmanrftlbdnrnrklbz.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_PVCtM0sdySR8pIKv0WfzKw_2whezRcB';
 
 // ── Global state ────────────────────────────────────────────────────────────
