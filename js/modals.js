@@ -73,7 +73,7 @@ function saveEvent() {
 function mMember() {
   return `<div class="modal">
     <h2><i class="ti ti-user-plus"></i> Add Member</h2>
-    <div class="fr"><label>Character Name</label><input type="text" id="m-name" placeholder="e.g. Kestrel"></div>
+    <div class="fr"><label>Character Name</label><input type="text" id="m-name" placeholder="type name"></div>
     <div class="fa">
       <button class="btn" onclick="closeModal()">Cancel</button>
       <button class="btn gold" onclick="saveMember()">Add</button>
