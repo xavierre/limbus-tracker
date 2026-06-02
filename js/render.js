@@ -20,59 +20,84 @@ function render() {
 }
 
 /* ── SECTION 1: CHIP STATUS ─────────────────────────────────────────────── */
+let chipView = 'all'; // 'all' | 'omega' | 'ultima'
+
+function setChipView(v) {
+  chipView = v;
+  rChips();
+}
+
 function rChips() {
   const el = document.getElementById('sec-chips');
 
   const omegaOk  = OMEGA_CHIPS.every(c  => (S.chips[c]?.stock || 0) >= 1);
   const ultimaOk = ULTIMA_CHIPS.every(c => (S.chips[c]?.stock || 0) >= 1);
 
-  // Boss readiness gates
-  let h = `<div class="grid2">
-    <div class="boss-gate ${omegaOk ? 'ready' : 'missing'}">
-      <div class="boss-title omega"><i class="ti ti-robot"></i> Proto-Omega
-        <span class="badge ${omegaOk ? 'b-ok' : 'b-no'}">${omegaOk ? 'Ready to enter' : 'Missing chips'}</span>
-      </div>
-      <div class="boss-sub">Central Apollyon · trade all 4 chips to the Swirling Vortex</div>
-      <div class="chip-req">${OMEGA_CHIPS.map(c => {
-        const ok  = (S.chips[c]?.stock || 0) >= 1;
-        const stk = S.chips[c]?.stock || 0;
-        return `${cpill(c)}<span class="badge ${ok ? 'b-ok' : 'b-no'}" style="margin-right:4px">${ok ? '✓ ' + stk : '✗'}</span>`;
-      }).join('')}</div>
+  // ── Pill sub-tabs ──
+  let h = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem">
+    <div class="pill-group">
+      <button class="pill ${chipView === 'all'   ? 'active-all'   : ''}" onclick="setChipView('all')">All</button>
+      <button class="pill ${chipView === 'omega'  ? 'active-omega' : ''}" onclick="setChipView('omega')">Proto-Omega</button>
+      <button class="pill ${chipView === 'ultima' ? 'active-ultima': ''}" onclick="setChipView('ultima')">Proto-Ultima</button>
     </div>
-    <div class="boss-gate ${ultimaOk ? 'ready' : 'missing'}">
-      <div class="boss-title ultima"><i class="ti ti-sparkles"></i> Proto-Ultima
-        <span class="badge ${ultimaOk ? 'b-ok' : 'b-no'}">${ultimaOk ? 'Ready to enter' : 'Missing chips'}</span>
-      </div>
-      <div class="boss-sub">Central Temenos 4th floor · trade 3 chips to the Matter Diffusion Module</div>
-      <div class="chip-req">${ULTIMA_CHIPS.map(c => {
-        const ok  = (S.chips[c]?.stock || 0) >= 1;
-        const stk = S.chips[c]?.stock || 0;
-        return `${cpill(c)}<span class="badge ${ok ? 'b-ok' : 'b-no'}" style="margin-right:4px">${ok ? '✓ ' + stk : '✗'}</span>`;
-      }).join('')}</div>
-    </div>
+    <button class="btn sm" onclick="openModal('chipAdd')"><i class="ti ti-plus"></i> Add Chips</button>
   </div>`;
 
-  // Inventory table
-  h += `<div class="sec-hdr">
-    <h2>Chip Inventory</h2>
-    <button class="btn sm" onclick="openModal('chipAdd')"><i class="ti ti-plus"></i> Add Chips</button>
-  </div>
+  // ── Boss panels ──
+  function bossPanel(boss) {
+    const isOmega   = boss === 'omega';
+    const chips     = isOmega ? OMEGA_CHIPS : ULTIMA_CHIPS;
+    const ok        = chips.every(c => (S.chips[c]?.stock || 0) >= 1);
+    const name      = isOmega ? 'Proto-Omega' : 'Proto-Ultima';
+    const loc       = isOmega ? 'Central Apollyon · trade 4 chips to the Swirling Vortex' : 'Central Temenos 4th Floor · trade 3 chips to the Matter Diffusion Module';
+    const icon      = isOmega ? 'ti-robot' : 'ti-sparkles';
+    return `<div class="boss-panel ${boss}">
+      <div class="boss-panel-hdr">
+        <div>
+          <div class="boss-name ${boss}"><i class="ti ${icon}"></i> ${name}
+            <span class="badge ${ok ? 'b-ok' : 'b-no'}">${ok ? 'Ready to enter' : 'Missing chips'}</span>
+          </div>
+          <div class="boss-loc">${loc}</div>
+        </div>
+      </div>
+      <div class="boss-panel-body">
+        <div class="chip-req">${chips.map(c => {
+          const stk = S.chips[c]?.stock || 0;
+          const cok = stk >= 1;
+          return `${cpill(c)}<span class="badge ${cok ? 'b-ok' : 'b-no'}" style="margin-right:6px">${cok ? '✓ ' + stk : '✗ 0'}</span>`;
+        }).join('')}</div>
+      </div>
+    </div>`;
+  }
+
+  if (chipView === 'all') {
+    h += `<div class="grid2">${bossPanel('omega')}${bossPanel('ultima')}</div>`;
+  } else {
+    h += bossPanel(chipView);
+  }
+
+  // ── Inventory table (filtered by active pill tab) ──
+  const visibleChips = chipView === 'omega'  ? OMEGA_CHIPS
+                     : chipView === 'ultima' ? ULTIMA_CHIPS
+                     : Object.keys(CHIP_COLORS);
+
+  h += `<div class="sec-hdr"><h2>Chip Inventory</h2></div>
   <div class="tw"><table>
     <thead><tr><th>Chip</th><th>Stock</th><th>Last added</th><th>Source</th><th>Cost</th></tr></thead>
-    <tbody>${Object.keys(CHIP_COLORS).map(c => {
+    <tbody>${visibleChips.map(c => {
       const d    = S.chips[c] || { stock: 0, log: [] };
       const last = d.log.length ? d.log[d.log.length - 1] : null;
       return `<tr>
         <td>${cpill(c)}</td>
         <td><span class="badge ${d.stock > 0 ? 'b-ok' : 'b-neu'}">${d.stock}</span></td>
-        <td class="dim">${last ? last.date : '—'}</td>
+        <td class="dim small">${last ? last.date : '—'}</td>
         <td>${last ? `<span class="badge ${last.source === 'bought' ? 'b-blue' : 'b-neu'}">${last.source}</span>` : '—'}</td>
         <td>${last && last.cost ? gilTag(last.cost) : '—'}</td>
       </tr>`;
     }).join('')}</tbody>
   </table></div>`;
 
-  // Member holdings
+  // ── Member holdings ──
   const holders = S.members.filter(m =>
     Object.keys(CHIP_COLORS).some(c => (S.chips[c]?.holders || {})[m.id] > 0)
   );

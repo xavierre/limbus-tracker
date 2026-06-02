@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -37,105 +37,6 @@
       </div>
     </div>
   </header>
-
-  <div class="zone-banner">
-    <svg class="zone-art" viewBox="0 0 1100 140" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="zbg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#060a1c"/>
-          <stop offset="100%" stop-color="#0c1838"/>
-        </linearGradient>
-        <radialGradient id="glL" cx="18%" cy="85%" r="32%">
-          <stop offset="0%" stop-color="#50a0d8" stop-opacity="0.32"/>
-          <stop offset="100%" stop-color="#50a0d8" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="glC" cx="50%" cy="85%" r="38%">
-          <stop offset="0%" stop-color="#d4b45a" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#d4b45a" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="glR" cx="82%" cy="85%" r="32%">
-          <stop offset="0%" stop-color="#7a5bd8" stop-opacity="0.32"/>
-          <stop offset="100%" stop-color="#7a5bd8" stop-opacity="0"/>
-        </radialGradient>
-        <filter id="cglow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="2.5" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <filter id="tglow" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="4" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-      </defs>
-
-      <!-- Sky + atmosphere -->
-      <rect width="1100" height="140" fill="url(#zbg)"/>
-      <rect width="1100" height="140" fill="url(#glL)"/>
-      <rect width="1100" height="140" fill="url(#glC)"/>
-      <rect width="1100" height="140" fill="url(#glR)"/>
-
-      <!-- Ground floor -->
-      <path d="M0,118 Q275,110 550,114 Q825,118 1100,112 L1100,140 L0,140 Z" fill="#0a1228"/>
-      <path d="M0,122 Q275,115 550,118 Q825,122 1100,116 L1100,140 L0,140 Z" fill="#070e1c"/>
-
-      <!-- ── PROTO-OMEGA (left, blue) ── -->
-      <polygon points="100,122 96,100 100,94 104,100" fill="#3a8ac0" opacity="0.3"/>
-      <polygon points="215,122 211,104 215,98 219,104" fill="#3a8ac0" opacity="0.25"/>
-      <polygon points="128,122 121,76 128,66 135,76" fill="#50a0d8" opacity="0.5" filter="url(#cglow)"/>
-      <polygon points="128,66 135,76 128,122" fill="#2060a0" opacity="0.25"/>
-      <polygon points="188,122 181,80 188,70 195,80" fill="#50a0d8" opacity="0.48" filter="url(#cglow)"/>
-      <polygon points="188,70 195,80 188,122" fill="#2060a0" opacity="0.22"/>
-      <polygon points="158,122 149,52 158,38 167,52" fill="#60b0e8" opacity="0.68" filter="url(#cglow)"/>
-      <polygon points="158,38 167,52 158,122" fill="#3070b8" opacity="0.38"/>
-      <circle class="tip-omega" cx="158" cy="36" r="4" fill="#b8e4ff" filter="url(#cglow)"/>
-      <circle cx="158" cy="36" r="8" fill="#50a0d8" opacity="0.12"/>
-      <text x="158" y="27" text-anchor="middle" style="font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:2.5px;fill:#50a0d8;opacity:0.78;">PROTO-OMEGA</text>
-
-      <!-- ── AL'TAIEU (center, gold) ── -->
-      <polygon points="455,122 451,105 455,98 459,105" fill="#b8943a" opacity="0.28"/>
-      <polygon points="645,122 641,103 645,96 649,103" fill="#b8943a" opacity="0.28"/>
-      <polygon points="480,122 474,84 480,75 486,84" fill="#c8a848" opacity="0.38"/>
-      <polygon points="480,75 486,84 480,122" fill="#8a6e2a" opacity="0.2"/>
-      <polygon points="620,122 614,86 620,77 626,86" fill="#c8a848" opacity="0.38"/>
-      <polygon points="620,77 626,86 620,122" fill="#8a6e2a" opacity="0.2"/>
-      <polygon points="510,122 502,62 510,50 518,62" fill="#d4b45a" opacity="0.58" filter="url(#cglow)"/>
-      <polygon points="510,50 518,62 510,122" fill="#8a6e2a" opacity="0.32"/>
-      <polygon points="590,122 582,65 590,53 598,65" fill="#d4b45a" opacity="0.58" filter="url(#cglow)"/>
-      <polygon points="590,53 598,65 590,122" fill="#8a6e2a" opacity="0.32"/>
-      <polygon points="550,122 540,28 550,16 560,28" fill="#e8c870" opacity="0.72" filter="url(#cglow)"/>
-      <polygon points="550,16 560,28 550,122" fill="#a07828" opacity="0.42"/>
-      <circle class="tip-gold" cx="550" cy="14" r="5" fill="#ffe090" filter="url(#tglow)"/>
-      <circle cx="550" cy="14" r="11" fill="#d4b45a" opacity="0.1"/>
-      <text x="550" y="8" text-anchor="middle" style="font-family:'Cinzel',serif;font-size:7px;letter-spacing:3.5px;fill:#d4b45a;opacity:0.88;">AL'TAIEU</text>
-
-      <!-- ── PROTO-ULTIMA (right, purple) ── -->
-      <polygon points="885,122 881,102 885,96 889,102" fill="#5a3ab0" opacity="0.3"/>
-      <polygon points="1005,122 1001,104 1005,98 1009,104" fill="#5a3ab0" opacity="0.25"/>
-      <polygon points="915,122 908,78 915,68 922,78" fill="#7a5bd8" opacity="0.52" filter="url(#cglow)"/>
-      <polygon points="915,68 922,78 915,122" fill="#4a2898" opacity="0.28"/>
-      <polygon points="975,122 968,82 975,72 982,82" fill="#7a5bd8" opacity="0.48" filter="url(#cglow)"/>
-      <polygon points="975,72 982,82 975,122" fill="#4a2898" opacity="0.24"/>
-      <polygon points="945,122 936,54 945,40 954,54" fill="#8a6be8" opacity="0.68" filter="url(#cglow)"/>
-      <polygon points="945,40 954,54 945,122" fill="#5030a8" opacity="0.38"/>
-      <circle class="tip-ultima" cx="945" cy="38" r="4" fill="#c0a0ff" filter="url(#cglow)"/>
-      <circle cx="945" cy="38" r="8" fill="#7a5bd8" opacity="0.12"/>
-      <text x="945" y="29" text-anchor="middle" style="font-family:'Cinzel',serif;font-size:6.5px;letter-spacing:2.5px;fill:#8a6be8;opacity:0.78;">PROTO-ULTIMA</text>
-
-      <!-- Stars / particles -->
-      <circle cx="75"  cy="35" r="1"   fill="#b8e4ff" opacity="0.5"/>
-      <circle cx="248" cy="22" r="0.8" fill="#b8e4ff" opacity="0.4"/>
-      <circle cx="335" cy="50" r="1"   fill="#d4b45a" opacity="0.4"/>
-      <circle cx="405" cy="15" r="0.7" fill="#c0a0ff" opacity="0.45"/>
-      <circle cx="688" cy="35" r="1"   fill="#b8e4ff" opacity="0.5"/>
-      <circle cx="778" cy="18" r="0.8" fill="#d4b45a" opacity="0.4"/>
-      <circle cx="862" cy="52" r="1"   fill="#c0a0ff" opacity="0.45"/>
-      <circle cx="1055" cy="28" r="0.8" fill="#b8e4ff" opacity="0.4"/>
-      <circle cx="1082" cy="62" r="1"  fill="#d4b45a" opacity="0.35"/>
-
-      <!-- Light beam connections -->
-      <line x1="158" y1="36" x2="550" y2="14" stroke="#d4b45a" stroke-width="0.5" opacity="0.1"/>
-      <line x1="945" y1="38" x2="550" y2="14" stroke="#d4b45a" stroke-width="0.5" opacity="0.1"/>
-    </svg>
-  </div>
 
   <nav class="tabs">
     <button class="tab active" onclick="showTab('chips', this)"><i class="ti ti-database"></i> Chip Status</button>
